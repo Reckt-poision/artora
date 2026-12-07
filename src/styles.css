@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/* Design tokens for the Artora gallery. Warm ivory, ink and a restrained
+   antique gold. Type pairs a high-contrast serif with a quiet geometric sans. */
+@theme {
+  --font-sans: 'Jost', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+
+  --color-canvas: #fbf8f2;
+  --color-canvas-2: #f4eee3;
+  --color-surface: #ffffff;
+  --color-sand: #efe6d8;
+  --color-sand-deep: #e4d7c3;
+  --color-line: #e8dfd0;
+  --color-line-strong: #d3c5af;
+  --color-ink: #17150f;
+  --color-ink-2: #2b271f;
+  --color-muted: #6c6458;
+  --color-faint: #9c9385;
+  --color-gold: #b08a4a;
+  --color-gold-ink: #856325;
+  --color-gold-soft: #f3e9d6;
+  --color-onyx: #12110e;
+  --color-success: #3f6b4f;
+  --color-success-soft: #e9f1e9;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #f8e7e3;
+  --color-scrim: #0d0c0a;
+
+  --text-2xs: 0.6875rem;
+  --text-display: clamp(2.9rem, 1.6rem + 4vw, 5.4rem);
+  --text-display--line-height: 0.98;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-card: 0 1px 2px rgb(40 32 20 / 0.04), 0 18px 40px -30px rgb(40 32 20 / 0.35);
+  --shadow-float: 0 2px 8px rgb(40 32 20 / 0.08), 0 34px 80px -36px rgb(40 32 20 / 0.45);
+  --shadow-pill: 0 1px 2px rgb(40 32 20 / 0.05), 0 10px 24px -16px rgb(40 32 20 / 0.35);
+  --shadow-art: 0 26px 70px -34px rgb(38 29 17 / 0.55);
+  --shadow-focus: 0 0 0 3px rgb(176 138 74 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+  --duration-slide: 800ms;
+
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+  html {
+    background: var(--color-canvas);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'],
+  label[for] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #f3e9d6;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 48px;
+  }
+}
+
+@utility round {
+  border-radius: 9999px;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A painting hung on the page: subtle frame, deep soft shadow. */
+@utility artwork-frame {
+  box-shadow:
+    0 0 0 1px rgb(70 55 33 / 0.12),
+    0 1px 1px rgb(70 55 33 / 0.12),
+    0 22px 50px -26px rgb(38 29 17 / 0.5);
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line-strong), transparent);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-canvas-2) 0%, var(--color-surface) 50%, var(--color-canvas-2) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Thin, quiet scrollbars inside filter panels and tables. */
+* {
+  scrollbar-color: var(--color-line-strong) transparent;
+  scrollbar-width: thin;
+}

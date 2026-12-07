@@ -1,0 +1,14 @@
+node_modules
+dist
+.wrangler
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.DS_Store
+*.log
+
+# generated archive (contains .env)
+artora-project.zip
