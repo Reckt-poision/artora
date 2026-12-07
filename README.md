@@ -72,3 +72,5 @@ bun run typecheck
 
 `deploy.json` points at `dist/artora/index.js` and `dist/client`. Build, then
 deploy with the `sites_deploy` tool.
+
+demo .live:"https:https://artora.reckt-poision.workers.dev/
